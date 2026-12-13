@@ -5,6 +5,16 @@
 - 프론트: React + Vite (`client/`)
 - 백엔드: Express + libSQL (`server/`, `api/`). 내 컴퓨터에서는 SQLite 파일, 배포하면 Turso
 
+## 화면
+
+| 겨울 초대장 | 멋사 타운 | 친구의 트리 |
+|---|---|---|
+| <img src="docs/screens/01-invite.png" width="240" alt="겨울 초대장"> | <img src="docs/screens/02-town.png" width="240" alt="멋사 타운"> | <img src="docs/screens/03-tree.png" width="240" alt="친구의 트리"> |
+
+| 편지 쓰기 | 개인 번호 설정 | 12월 25일 오픈 |
+|---|---|---|
+| <img src="docs/screens/04-letter.png" width="240" alt="편지 쓰기"> | <img src="docs/screens/05-code.png" width="240" alt="개인 번호 설정"> | <img src="docs/screens/06-open.png" width="240" alt="12월 25일 오픈"> |
+
 ## 실행
 
 ```sh
