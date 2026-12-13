@@ -11,9 +11,9 @@
 |---|---|---|
 | <img src="docs/screens/01-invite.png" width="240" alt="겨울 초대장"> | <img src="docs/screens/02-town.png" width="240" alt="멋사 타운"> | <img src="docs/screens/03-tree.png" width="240" alt="친구의 트리"> |
 
-| 편지 쓰기 | 개인 번호 설정 | 12월 25일 오픈 |
+| 편지 쓰기 | 홍보 문구 작성 | 12월 25일 오픈 |
 |---|---|---|
-| <img src="docs/screens/04-letter.png" width="240" alt="편지 쓰기"> | <img src="docs/screens/05-code.png" width="240" alt="개인 번호 설정"> | <img src="docs/screens/06-open.png" width="240" alt="12월 25일 오픈"> |
+| <img src="docs/screens/04-letter.png" width="240" alt="편지 쓰기"> | <img src="docs/screens/05-promo.png" width="240" alt="홍보 문구 작성"> | <img src="docs/screens/06-open.png" width="240" alt="12월 25일 오픈"> |
 
 ## 실행
 
