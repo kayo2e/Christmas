@@ -61,8 +61,8 @@ textarea.field { resize: vertical; }
 /* 트리 카드 */
 .marquees { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; }
 .marquee { overflow: hidden; }
-.marquee.back { opacity: .5; }
-.track { display: flex; width: max-content; animation: flow 18s linear infinite; }
+.marquee.back .card { opacity: .5; }
+.track { display: flex; width: max-content; animation: flow 18s linear infinite; will-change: transform; backface-visibility: hidden; }
 .marquee.back .track { animation-direction: reverse; animation-duration: 24s; }
 .marquee:hover .track, .marquee:active .track, .marquee:focus-within .track { animation-play-state: paused; }
 .set { display: flex; gap: 12px; padding-right: 12px; }
@@ -195,8 +195,8 @@ textarea.field { resize: vertical; }
 /* 번호 설정과 말풍선 사이 간격 */
 .bio-title { margin-top: 28px; padding-top: 24px; border-top: 1px dashed #f0a45a; }
 
-/* 사자 말풍선은 한 줄로 */
-.mascot .bubble { white-space: nowrap; width: max-content; }
+/* 사자 말풍선: 글이 길면 줄을 바꿔 풍선 안에 담는다 */
+.mascot .bubble { white-space: normal; width: max-content; max-width: 190px; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
 
 /* 타운 카드에 마우스를 올리면 트리 그림 위에 말풍선이 뜬다 */
 .card { position: relative; }

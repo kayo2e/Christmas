@@ -29,12 +29,12 @@ const clean = (value, max) => {
 const shortBio = (json) => JSON.parse(json).map((line) => [...line].slice(0, 10).join(''));
 
 export function openAtFromEnv() {
-  const openAt = new Date(process.env.OPEN_AT || '2026-12-25T00:00:00+09:00');
+  const openAt = new Date(process.env.OPEN_AT || '2026-12-17T20:00:00+09:00');
   if (Number.isNaN(openAt.getTime())) throw new Error('OPEN_AT 날짜 형식이 잘못됐어요.');
   return openAt;
 }
 
-export function createApp(db, { openAt = new Date('2026-12-25T00:00:00+09:00'), now = () => new Date() } = {}) {
+export function createApp(db, { openAt = new Date('2026-12-17T20:00:00+09:00'), now = () => new Date() } = {}) {
   const app = express();
   const proxies = process.env.TRUST_PROXY || (process.env.VERCEL && 1);
   if (proxies) app.set('trust proxy', Number(proxies));

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Mascot from './Mascot.jsx';
 import Tree3D from './Tree3D.jsx';
@@ -172,7 +172,7 @@ function Tree() {
             </button>
           ))}
         </div>
-        <p className="secret">🔒 편지는 크리스마스까지 비밀!</p>
+        <p className="secret">🔒 편지는 17일 목요일 저녁 8시까지 비밀!</p>
       </div>
       <div className="actions split">
         <Link className="outline" to={`/trees/${id}/promo`}>내 트리 홍보하고 가기</Link>
@@ -253,7 +253,7 @@ function Sent() {
           </div>
         </div>
         <h1 className="title">편지 전송 완료</h1>
-        <p>12월 25일이 되면 내 트리와<br />친구들이 남긴 편지를 볼 수 있어요.</p>
+        <p>12월 17일 목요일 저녁 8시가 되면 내 트리와<br />친구들이 남긴 편지를 볼 수 있어요.</p>
         <Button onClick={() => navigate('/town')}>멋사 타운으로 돌아가기</Button>
       </div>
       <Footer />
@@ -392,6 +392,16 @@ function Mine() {
   const navigate = useNavigate();
   const { data, error } = useLoad('/me/letters');
   const [index, setIndex] = useState(0);
+  const strip = useRef(null);
+  // 선택한 보낸이가 목록 밖으로 나가면, 그 사람이 맨 앞에 오도록 목록을 넘긴다.
+  useEffect(() => {
+    const box = strip.current;
+    const item = box?.children[index];
+    if (!item) return;
+    const b = box.getBoundingClientRect();
+    const i = item.getBoundingClientRect();
+    if (i.left < b.left || i.right > b.right) box.scrollTo({ left: box.scrollLeft + i.left - b.left, behavior: 'smooth' });
+  }, [index, data]);
   if (!data) return <Status error={error} />;
 
   const { tree } = data;
@@ -405,7 +415,7 @@ function Mine() {
         <div className="center">
           <img className="sealed" src="/img/envelope.svg" alt="" />
           <h1 className="title">아직은 비밀이에요</h1>
-          <p>12월 25일이 되면 내 트리와<br />친구들이 남긴 편지를 볼 수 있어요.</p>
+          <p>12월 17일 목요일 저녁 8시가 되면 내 트리와<br />친구들이 남긴 편지를 볼 수 있어요.</p>
           <Button className="ghost" onClick={() => navigate('/town')}>멋사 타운으로 돌아가기</Button>
           {tree.name === '가영' && <Link className="preview-link" to="/my?preview">오픈 화면 미리보기</Link>}
         </div>
@@ -432,7 +442,7 @@ function Mine() {
       {letter && (
         <div className="pad">
           <h2>받은 편지</h2>
-          <div className="senders">
+          <div className="senders" ref={strip}>
             {letters.map((l, i) => (
               <button key={l.id} className={i === index ? 'on' : ''} onClick={() => setIndex(i)}>
                 <img src={ornament(l.ornament).src} alt="" />{l.sender}

@@ -3,7 +3,7 @@ import { Bubble } from './ui.jsx';
 
 const LAP = 12000; // 한 바퀴 (styles.css 의 orbit 시간과 같아야 한다)
 const SHOW = 2500;
-const LINES = ['왔구나! 기다렸어.', '별이 반짝이면 소원 빌어 봐!', '쉿, 편지는 25일에 열려!', '어서 와!'];
+const LINES = ['왔구나! 기다렸어.', '별이 반짝이면 소원 빌어 봐!', '쉿, 편지는 17일 저녁 8시에 열려!', '어서 와!'];
 
 // 트리 밑동을 도는 산타 사자. 트리 주인이 적은 말을 차례로 전하고, 한 바퀴 다 말하면 인사를 한 번 섞는다.
 export default function Mascot({ bio = [] }) {

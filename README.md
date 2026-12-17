@@ -1,6 +1,6 @@
 # 멋사 크리스마스 트리 마을
 
-동아리원 트리에 편지를 남기면 12월 25일에 트리 주인만 읽을 수 있는 웹사이트.
+동아리원 트리에 편지를 남기면 12월 17일 저녁 8시에 트리 주인만 읽을 수 있는 웹사이트.
 
 - 프론트: React + Vite (`client/`)
 - 백엔드: Express + libSQL (`server/`, `api/`). 내 컴퓨터에서는 SQLite 파일, 배포하면 Turso
@@ -11,9 +11,9 @@
 |---|---|---|
 | <img src="docs/screens/01-invite.png" width="240" alt="겨울 초대장"> | <img src="docs/screens/02-town.png" width="240" alt="멋사 타운"> | <img src="docs/screens/03-tree.png" width="240" alt="친구의 트리"> |
 
-| 편지 쓰기 | 홍보 완료 | 12월 25일 오픈 |
+| 편지 쓰기 | 홍보 완료 | 12월 17일 저녁 8시 오픈 |
 |---|---|---|
-| <img src="docs/screens/04-letter.png" width="240" alt="편지 쓰기"> | <img src="docs/screens/05-promoted.png" width="240" alt="홍보 완료"> | <img src="docs/screens/06-open.png" width="240" alt="12월 25일 오픈"> |
+| <img src="docs/screens/04-letter.png" width="240" alt="편지 쓰기"> | <img src="docs/screens/05-promoted.png" width="240" alt="홍보 완료"> | <img src="docs/screens/06-open.png" width="240" alt="12월 17일 저녁 8시 오픈"> |
 
 ## 실행
 
@@ -32,7 +32,7 @@ npm start       # http://localhost:3001
 | 이름 | 기본값 | 설명 |
 |---|---|---|
 | `PORT` | `3001` | 서버 포트 |
-| `OPEN_AT` | `2026-12-25T00:00:00+09:00` | 편지 공개 시각 |
+| `OPEN_AT` | `2026-12-17T20:00:00+09:00` | 편지 공개 시각 |
 | `DATA_DIR` | `server/data` | DB 위치 |
 | `TRUST_PROXY` | 없음 (Vercel은 자동) | 프록시 뒤에 배포하면 `1` |
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | 없음 | 클라우드 DB 주소와 토큰. 배포에는 반드시 필요 |

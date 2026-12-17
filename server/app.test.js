@@ -22,7 +22,7 @@ async function start(clock) {
 }
 
 test('편지는 공개일 전에는 주인에게도 보이지 않고, 이후에 보인다', async (t) => {
-  const clock = { time: new Date('2026-12-24T23:59:00+09:00') };
+  const clock = { time: new Date('2026-12-17T19:59:00+09:00') };
   const { call, login, close } = await start(clock);
   t.after(close);
   const letter = { ornament: 'pink', sender: '익명', body: '메리 크리스마스' };
@@ -40,7 +40,7 @@ test('편지는 공개일 전에는 주인에게도 보이지 않고, 이후에 
   const owner = await login(1);
   assert.deepEqual((await call('/me/letters', null, owner)).data.letters, []);
   assert.deepEqual((await call('/me', null, owner)).data.written, []);
-  clock.time = new Date('2026-12-25T00:00:00+09:00');
+  clock.time = new Date('2026-12-17T20:00:00+09:00');
   assert.equal((await call('/me/letters', null, owner)).data.letters[0].body, '메리 크리스마스');
 });
 
